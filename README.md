@@ -67,10 +67,10 @@ Annual Percentage Growth Over Time
 
 # Dependencies Used:- 
 
-- NumPy — numerical operations
-- Pandas — data cleaning & manipulation
-- Matplotlib — static charts
-- Seaborn — styled visualizations
+- `NumPy` — numerical operations
+- `Pandas` — data cleaning & manipulation
+- `Matplotlib` — static charts
+- `Seaborn` — styled visualizations
 
 # How to Run the Project:- 
 
