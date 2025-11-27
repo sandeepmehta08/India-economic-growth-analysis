@@ -1,4 +1,4 @@
-# india-economic-growth-analysis
+# India-economic-growth-analysis
 This project examines India’s macroeconomic performance over the past six decades, focusing on GDP trends, growth rates, and structural economic shifts. Using historical economic data, the analysis identifies major patterns, shocks, and long-term transformations in India’s economy through clear visualizations and statistical summaries.
 
 # About the Project
@@ -81,33 +81,38 @@ cd <your-project-folder>
 ```
 
 2️⃣ Create a Virtual Environment
-```python -m venv venv```
+```
+python -m venv venv
+```
 
 Activate it:
-
 - Windows: venv\Scripts\activate
 - macOS/Linux: source venv/bin/activate
 
 Install required libraries:
 
-```pip install -r requirements.txt```
-
+```
+pip install -r requirements.txt
+```
 (Or install manually using the list above.)
 
 3️⃣ Add the Dataset
 
 Place the dataset inside a data/ folder:
-
-```data/
+```
+data/
     India_Economic_Growth_Historical_Data.csv
 ```
 
 4️⃣ Open the Notebook
 
-```jupyter notebook```
+```
+jupyter notebook
+```
 Then open:
-
-```India_Macroeconomic_Analysis.ipynb```
+```
+India_Macroeconomic_Analysis.ipynb
+```
 
 5️⃣ Run All Cells
 
