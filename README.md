@@ -17,7 +17,7 @@ The project uses Python-based data analysis to uncover economic insights through
 
 Dataset:- 
 
-This project uses the [India Economic Growth Historical Dataset] (https://www.kaggle.com/datasets/shreyaskeote23/india-economics-data), which includes:
+This project uses the [India Economic Growth Historical Dataset](https://www.kaggle.com/datasets/shreyaskeote23/india-economics-data), which includes:
 
 - GDP (in USD billions)
 - Per Capita Income
@@ -125,9 +125,9 @@ Charts will appear inline.
 
 # File Details:- 
 
-`India_Macroeconomic_Analysis.ipynb`:- Contains the complete workflow for the analysis — including data loading, cleaning, exploratory data analysis, visualizations, and interpretation of India’s long-term economic trends.
-`India_Economic_Growth_Historical_Data.csv`:- The dataset used in the project, containing year-wise GDP, per capita income, and annual growth rate data for India from 1960 onward.
-`README.md`:- Documentation for the project, including the objective, dataset description, analysis process, visual insights, and instructions on how to run the project.
-`insights_summary.pdf`:- A downloadable summary of key findings from the analysis, presented in a clean, readable format for quick reference.
+- `India_Macroeconomic_Analysis.ipynb`:- Contains the complete workflow for the analysis — including data loading, cleaning, exploratory data analysis, visualizations, and interpretation of India’s long-term economic trends.
+- `India_Economic_Growth_Historical_Data.csv`:- The dataset used in the project, containing year-wise GDP, per capita income, and annual growth rate data for India from 1960 onward.
+- `README.md`:- Documentation for the project, including the objective, dataset description, analysis process, visual insights, and instructions on how to run the project.
+- `insights_summary.pdf`:- A downloadable summary of key findings from the analysis, presented in a clean, readable format for quick reference.
 
 <p align="center"> <strong> Built by Sandeep Mehta </strong> </p> <p align="center"> <a href="https://github.com/sandeepmehta08"> <img src="https://img.shields.io/badge/GitHub-sandeepmehta08-black?logo=github&style=for-the-badge"/> </a> <a href="https://www.linkedin.com/in/sandeep-mehta-25bb99231/"> <img src="https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin&style=for-the-badge"/> </a> </p>
