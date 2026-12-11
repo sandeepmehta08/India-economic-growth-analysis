@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India’s Economy, 1960–2022</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">Macroeconomic Study • 1960–2022</span>
+        <h1>India’s Economic Trajectory</h1>
+        <p class="subtitle">Select any period below — every metric, chart, and table updates dynamically.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Theme</span>
+        </button>
+        <button id="download" class="btn btn-primary" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+    </header>
+
+    <section class="card timeline-card" aria-label="Time period selector">
+      <div class="card-head">
+        <div>
+          <h2>Annual Growth Stripes</h2>
+          <p class="card-sub">Click or hover any year bar to inspect; bars outside your selected range are dimmed.</p>
+        </div>
+        <div id="picked" class="picked-pill" aria-live="polite">
+          <span class="legend-dot up"></span> Growth
+          <span class="legend-sep">·</span>
+          <span class="legend-dot down"></span> Contraction
+        </div>
+      </div>
+
+      <div class="stripes-wrap">
+        <div class="stripes-baseline" aria-hidden="true"></div>
+        <div id="stripes" aria-label="Annual growth by year"></div>
+      </div>
+      <div class="stripes-axis" aria-hidden="true">
+        <span>1960</span>
+        <span>1970</span>
+        <span>1980</span>
+        <span>1990</span>
+        <span>2000</span>
+        <span>2010</span>
+        <span>2022</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="range-selects">
+          <label class="select-field">
+            <span>From</span>
+            <select id="from" aria-label="Start year"></select>
+          </label>
+          <span class="range-arrow" aria-hidden="true">→</span>
+          <label class="select-field">
+            <span>To</span>
+            <select id="to" aria-label="End year"></select>
+          </label>
+        </div>
+
+        <div class="preset-group" role="group" aria-label="Preset periods">
+          <button class="pill" data-range="1960,2022" type="button">All years</button>
+          <button class="pill" data-range="1960,1990" type="button">Pre-1991</button>
+          <button class="pill" data-range="1991,2022" type="button">1991 onwards</button>
+          <button class="pill" data-range="2003,2022" type="button">2003–2022</button>
+        </div>
+      </div>
+    </section>
+
+    <dl id="stats" class="kpi-grid"></dl>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h2>Long-Run Trend</h2>
+          <p class="card-sub" id="trend-sub">Nominal GDP in current US dollars across the selected window.</p>
+        </div>
+        <div class="chart-controls">
+          <div class="segmented" role="tablist" aria-label="Metric">
+            <button class="seg-btn active" data-metric="gdp" type="button">GDP ($bn)</button>
+            <button class="seg-btn" data-metric="pc" type="button">Per Capita ($)</button>
+            <button class="seg-btn" data-metric="growth" type="button">Growth (%)</button>
+            <button class="seg-btn" data-metric="yoy" type="button">Dollar GDP Δ%</button>
+          </div>
+          <select id="metric" class="sr-only" aria-label="Metric">
+            <option value="gdp">GDP (US$ billion)</option>
+            <option value="pc">Per capita (US$)</option>
+            <option value="growth">Annual growth (%)</option>
+            <option value="yoy">Change in dollar GDP (%)</option>
+          </select>
+          <label class="toggle" id="log-wrap">
+            <input type="checkbox" id="log">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span>Log scale</span>
+          </label>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="trend"></canvas></div>
+    </section>
+
+    <div class="bento-two">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Average Growth by Decade</h2>
+            <p class="card-sub">Click any decade bar to zoom the dashboard into that decade.</p>
+          </div>
+        </div>
+        <div class="chart-box small"><canvas id="decades"></canvas></div>
+      </section>
+
+      <div class="stack">
+        <section class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>Contraction Years</h2>
+              <p class="card-sub">Years with negative real GDP growth in the selected period.</p>
+            </div>
+            <span id="shock-count" class="badge">0</span>
+          </div>
+          <table id="shocks" class="data-table"></table>
+        </section>
+
+        <section class="card">
+          <div class="card-head compact">
+            <div>
+              <h2>Correlation Matrix</h2>
+              <p class="card-sub">Pearson correlation across selected years.</p>
+            </div>
+          </div>
+          <table id="corr" class="corr-table"></table>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footnote">
+      <p>GDP and per capita figures are in current US dollars, so they reflect both real output and price/exchange-rate movements. “Dollar GDP Δ%” therefore differs from real annual growth. 1960 growth is treated as missing (source reports 0.00%). Dataset covers 1960–2022.</p>
+    </footer>
+  </div>
+
+  <script src="chart.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
